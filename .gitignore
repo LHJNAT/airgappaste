@@ -1,0 +1,12 @@
+dist/
+.wrangler/
+node_modules/
+__pycache__/
+*.pyc
+.env
+.env.*
+.DS_Store
+store_assets/LAUNCH_POSTS.md
+store_assets/POLAR_SETUP_CHECKLIST.md
+store_assets/EDGE_LISTING.md
+store_assets/FIREFOX_AMO_LISTING.md

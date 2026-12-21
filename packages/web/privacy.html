@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AirgapPaste Privacy Policy — 100% local RAM execution, zero telemetry, Cloudflare Web Analytics disabled, and transparent opt-in Polar.sh Pro license verification.">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.polar.sh; object-src 'none'; base-uri 'self'">
+  <title>Privacy Policy — AirgapPaste</title>
+  <link rel="icon" type="image/png" href="./icons/icon128.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="trust-bar" role="region" aria-label="Local Execution Guarantee">
+    <div class="trust-bar-inner">
+      <div class="trust-statement">
+        <span class="trust-dot" aria-hidden="true"></span>
+        <span>100% Local RAM Execution &middot; Zero Telemetry &middot; Turn Off Wi-Fi &amp; Open DevTools Network Tab to Verify</span>
+      </div>
+      <div class="trust-pills">
+        <a class="plan-pill" href="./index.html">&larr; Back to Workbench</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.4 12 22.8C16.6 21.4 20 16.8 20 11.5V5.5L12 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M8.5 12.2L10.9 14.6L15.8 9.4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>AirgapPaste</span>
+        <span class="version-tag">Privacy Policy</span>
+      </a>
+      <nav class="top-nav" aria-label="Primary">
+        <a href="./index.html">Web Workbench</a>
+        <a href="https://github.com/LHJNAT/airgappaste" target="_blank" rel="noopener noreferrer">Open-Audit Core</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <article class="prose-shell">
+      <h1>AirgapPaste Privacy Policy</h1>
+      <div class="prose-meta">Effective Date: December 2026 &middot; Applies to AirgapPaste Offline Web Workbench (airgappaste.pages.dev), Microsoft Edge Add-on, and Firefox Add-on (AMO)</div>
+
+      <div class="callout-trust">
+        <strong>Core Guarantee:</strong> All text redaction, structured file parsing, token vault mapping, and AI reply re-hydration run <strong>100% locally inside your browser's volatile RAM</strong>. Zero prompts, uploaded files, client names, or token mappings are ever transmitted to AirgapPaste or any third-party server.
+      </div>
+
+      <h2>1. Local-Only RAM Processing (Zero Content Collection)</h2>
+      <p>AirgapPaste is architected as a deterministic, offline-capable client application with zero external runtime dependencies:</p>
+      <ul>
+        <li><strong>Text &amp; Prompt Sanitization:</strong> Runs entirely in local JavaScript memory. No pasted text or AI reply is sent over the network.</li>
+        <li><strong>Structured File Workbench (CSV, TSV, JSON, YAML, .env, .log, .sql, DOCX, XLSX):</strong> Files selected or dropped into the workbench are parsed, redacted, and re-hydrated strictly in local browser RAM. Binary Office archives (DOCX/XLSX) are decompressed and repacked locally using pure JavaScript without contacting any cloud API.</li>
+        <li><strong>Ephemeral Token Vault:</strong> Token-to-original mappings exist solely in volatile RAM (in-memory JavaScript <code>Map</code> in the Web Workbench; RAM-only <code>storage.session</code> in the browser extensions). Mappings are cleared immediately when you wipe the vault, reload the web workbench, or close your browser.</li>
+        <li><strong>Compliance Audit Receipts:</strong> Optional SHA-256 audit receipts are computed locally and contain only cryptographic hashes, timestamps, and redacted category counts &mdash; never raw secrets or original text.</li>
+      </ul>
+
+      <h2>2. Zero Telemetry, Zero Analytics, Zero Tracking Pixels</h2>
+      <ul>
+        <li>AirgapPaste embeds <strong>zero analytics SDKs, zero tracking pixels, zero session replay scripts, and zero third-party CDNs or web fonts</strong>.</li>
+        <li><strong>Cloudflare Web Analytics is explicitly disabled</strong> on the static Cloudflare Pages hosting deployment (<code>https://airgappaste.pages.dev</code>).</li>
+        <li>No background beacons or silent telemetry pings are performed. You can verify this at any time by turning off Wi-Fi (Airplane Mode), reloading the workbench via its local offline Service Worker cache, and inspecting the browser DevTools Network tab (0 outbound bytes).</li>
+      </ul>
+
+      <h2>3. Optional Pro License Activation (Polar.sh Merchant of Record)</h2>
+      <p>The free core sanitizer never initiates outbound network requests. <strong>Only</strong> when you voluntarily purchase AirgapPaste Pro via <a href="https://polar.sh" target="_blank" rel="noopener noreferrer">Polar.sh</a> and manually enter your license key to click <strong>Activate License</strong> or <strong>Re-Validate</strong> does AirgapPaste communicate with Polar.sh:</p>
+
+      <table class="disclosure-table">
+        <thead>
+          <tr>
+            <th>Endpoint (HTTPS POST Only)</th>
+            <th>Data Transmitted</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>https://api.polar.sh/v1/customer-portal/license-keys/activate</code></td>
+            <td>Your Polar license key, organization ID, and user-editable device label</td>
+            <td>Registers an activation slot and receives an <code>activation_id</code> from Polar.sh (Merchant of Record)</td>
+          </tr>
+          <tr>
+            <td><code>https://api.polar.sh/v1/customer-portal/license-keys/validate</code></td>
+            <td>Your Polar license key, organization ID, and stored <code>activation_id</code></td>
+            <td>Confirms whether the license status is <code>granted</code> (or deactivates locally if <code>revoked</code>, <code>disabled</code>, or expired)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <ul>
+        <li>No prompt text, document contents, filenames, browsing history, or vault tokens are ever included in requests to <code>https://api.polar.sh</code>.</li>
+        <li>Once validated, your license metadata (key, activation ID, status, and 14-day offline grace timestamp) is stored locally in your browser (<code>localStorage</code> in the Web Workbench; <code>storage.local</code> in extensions) so Pro continues working completely offline for up to 14 days without background network calls on page load.</li>
+        <li>You may remove locally stored license data at any time by clicking <strong>Remove Local Key</strong>.</li>
+        <li>Billing, payment processing, VAT/sales tax handling, and business invoicing are handled exclusively by Polar.sh as Merchant of Record. AirgapPaste never sees or stores your payment card details.</li>
+      </ul>
+
+      <h2>4. Browser Extension Permissions &amp; Firefox AMO Alignment</h2>
+      <p>Both the Microsoft Edge Add-on and Firefox Add-on follow strict least-privilege Manifest V3 boundaries:</p>
+      <ul>
+        <li><strong>Firefox <code>data_collection_permissions</code>:</strong> Declares <code>required: ["none"]</code> for the zero-telemetry core sanitizer, and <code>optional: ["authenticationInfo"]</code> solely for the opt-in Polar.sh Pro license key activation described in Section 3.</li>
+        <li><strong>Scoped AI Chat Hosts Only:</strong> Content scripts run only on explicit supported AI chat domains (ChatGPT, Claude, Gemini, Perplexity, DeepSeek, Copilot) &mdash; never broad all-site permissions, and never <code>cookies</code>, <code>history</code>, <code>webRequest</code>, or <code>tabs</code> permissions.</li>
+        <li><strong>Non-Destructive Unmasking:</strong> In the browser extension, original unmasked values are rendered strictly inside a closed Shadow DOM side-drawer overlay and are never written back into the host AI website's DOM.</li>
+      </ul>
+
+      <h2>5. Open-Audit Verification &amp; Contact</h2>
+      <p>Every detector, checksum validator, ZIP/OOXML parser, and Polar license call in the core engine is available for public inspection at <a href="https://github.com/LHJNAT/airgappaste" target="_blank" rel="noopener noreferrer">https://github.com/LHJNAT/airgappaste</a>. For privacy inquiries or store-review questions, open an issue in the public repository.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>AirgapPaste &mdash; 100% Local RAM Execution, Zero Telemetry.</span>
+      <div class="footer-links">
+        <a href="./index.html">Back to Web Workbench</a>
+        <a href="https://github.com/LHJNAT/airgappaste" target="_blank" rel="noopener noreferrer">GitHub Open-Audit Core</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

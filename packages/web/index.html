@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AirgapPaste Offline Companion Web Workbench: 100% local RAM reversible PII, secret, and structured-file sanitizer for CSV, TSV, JSON, YAML, .env, .log, .sql, DOCX, and XLSX.">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.polar.sh; object-src 'none'; base-uri 'self'">
+  <title>AirgapPaste — Offline Local PII &amp; Structured File Sanitizer Workbench</title>
+  <link rel="icon" type="image/png" href="./icons/icon128.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="trust-bar" role="region" aria-label="Local Execution Verification">
+    <div class="trust-bar-inner">
+      <div class="trust-statement">
+        <span id="net-dot" class="trust-dot" aria-hidden="true"></span>
+        <span>100% Local RAM Execution &middot; Zero Telemetry &middot; Turn Off Wi-Fi &amp; Open DevTools Network Tab to Verify</span>
+      </div>
+      <div class="trust-pills">
+        <span id="net-status-pill" class="net-pill">LOCAL RAM READY &middot; 0 BYTES SENT</span>
+        <button id="plan-status-pill" class="plan-pill" type="button" title="Manage AirgapPaste Pro license key">FREE FOREVER</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.4 12 22.8C16.6 21.4 20 16.8 20 11.5V5.5L12 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M8.5 12.2L10.9 14.6L15.8 9.4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>AirgapPaste</span>
+        <span id="version-badge" class="version-tag">v1.0.0</span>
+      </a>
+      <nav class="top-nav" aria-label="Primary">
+        <a href="#workbench">Workbench</a>
+        <a href="#pro-license-panel">Pro &amp; License</a>
+        <a href="#extensions">Browser Extensions</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="https://github.com/LHJNAT/airgappaste" target="_blank" rel="noopener noreferrer">Open-Audit Core</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main" id="workbench">
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>Sanitize PII, secrets, and client files before they touch any AI.</h1>
+        <p>Deterministic token replacement in local browser RAM. Paste masked prompts or drop structured files, send safely to ChatGPT, Claude, or Gemini, then re-hydrate the AI reply locally with zero cloud exposure.</p>
+      </div>
+      <div class="hero-badges">
+        <span class="proof-chip">Zero Install &middot; Works in Airplane Mode</span>
+        <span class="proof-chip">9 Structured File Formats</span>
+        <span class="proof-chip">TW ID &amp; 2023 MOF UBN Ready</span>
+      </div>
+    </section>
+
+    <section class="workbench-shell" aria-label="AirgapPaste Dual-Mode Workbench">
+      <div class="workbench-topbar">
+        <div class="tab-strip" role="tablist" aria-label="Workbench Mode">
+          <button
+            id="tab-btn-text"
+            class="tab-btn active"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-text"
+          >
+            <span>Text &amp; Prompt Sanitizer</span>
+            <span class="tab-tag">Free Forever</span>
+          </button>
+          <button
+            id="tab-btn-file"
+            class="tab-btn"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-file"
+          >
+            <span>Structured File Workbench</span>
+            <span class="tab-tag formats">9 Formats</span>
+          </button>
+        </div>
+
+        <div class="session-controls">
+          <span id="vault-counter" class="vault-stat tabular">RAM Vault: 0 unique secrets</span>
+          <button id="btn-reset-vault" class="btn btn-sm btn-danger-ghost" type="button">Wipe RAM Vault</button>
+        </div>
+      </div>
+
+      <!-- TAB 1: TEXT & PROMPT SANITIZER (FREE FOREVER) -->
+      <div id="panel-text" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-text">
+        <div class="sample-bar">
+          <div class="sample-group">
+            <span class="sample-label">1-Click Samples:</span>
+            <button class="btn btn-sm btn-subtle" type="button" data-sample="nda-csv">Consulting NDA CSV (TW ID + UBN)</button>
+            <button class="btn btn-sm btn-subtle" type="button" data-sample="prod-log">Production Log + AWS/JWT Secrets</button>
+            <button class="btn btn-sm btn-subtle" type="button" data-sample="client-json">Client JSON Config</button>
+          </div>
+          <div class="apac-control">
+            <label id="label-apac-text" class="toggle-label is-locked" title="AirgapPaste Pro: Taiwan National ID (mod-10) &amp; 2023 MOF UBN (mod-5 + 7th-digit-7)">
+              <input id="toggle-apac-text" type="checkbox" disabled>
+              <span>APAC Checksums (TW ID + 2023 UBN)</span>
+              <span id="badge-apac-text-lock" class="mini-lock">PRO</span>
+            </label>
+            <a id="link-apac-unlock" class="inline-pro-link" href="#pro-license-panel">Unlock</a>
+          </div>
+        </div>
+
+        <div class="dual-grid">
+          <div class="pane">
+            <div class="pane-head">
+              <span class="pane-title">1. Raw Prompt / Sensitive Text</span>
+              <div class="pane-actions">
+                <button id="btn-sanitize-now" class="btn btn-sm btn-primary" type="button">Sanitize Now</button>
+                <button id="btn-clear-text" class="btn btn-sm" type="button">Clear</button>
+              </div>
+            </div>
+            <textarea
+              id="raw-input"
+              class="code-area"
+              spellcheck="false"
+              placeholder="Paste client notes, NDA tables, stack traces, JSON configs, or logs here. Everything is redacted instantaneously in local RAM..."
+            ></textarea>
+            <div class="pane-foot">
+              <span id="raw-char-count" class="tabular">0 chars</span>
+              <span>Never leaves this browser tab</span>
+            </div>
+          </div>
+
+          <div class="pane">
+            <div class="pane-head">
+              <span class="pane-title">2. Masked Prompt (Safe for AI)</span>
+              <div class="pane-actions">
+                <button id="btn-copy-masked" class="btn btn-sm btn-trust" type="button">Copy Masked</button>
+              </div>
+            </div>
+            <textarea
+              id="masked-output"
+              class="code-area"
+              readonly
+              spellcheck="false"
+              placeholder="Deterministic tokens like [EMAIL_01], [PHONE_01], [SECRET_01] (plus [TW_ID_01], [TW_UBN_01] in Pro) will appear here..."
+            ></textarea>
+            <div class="pane-foot">
+              <span id="text-redacted-summary" class="tabular">0 entities redacted</span>
+              <span>Deterministic across your session</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="text-category-strip" class="category-strip" aria-live="polite">
+          <span class="cat-chip clean">Ready &mdash; paste sensitive text or load a sample above</span>
+        </div>
+
+        <div class="rehydrate-section">
+          <div class="section-subhead">
+            <div>
+              <h2>3. Re-Hydrate AI Reply Locally</h2>
+              <p>Paste the AI's response containing tokens like <code>[EMAIL_01]</code> or <code>[SECRET_01]</code> to restore original values strictly inside local RAM.</p>
+            </div>
+            <div class="pane-actions">
+              <button id="btn-simulate-ai" class="btn btn-sm btn-subtle" type="button">Simulate AI Reply</button>
+              <button id="btn-copy-restored" class="btn btn-sm btn-primary" type="button">Copy Restored</button>
+            </div>
+          </div>
+
+          <div class="dual-grid">
+            <div class="pane">
+              <div class="pane-head">
+                <span class="pane-title">AI Reply (With Tokens)</span>
+                <div class="pane-actions">
+                  <button id="btn-clear-reply" class="btn btn-sm" type="button">Clear</button>
+                </div>
+              </div>
+              <textarea
+                id="ai-reply-input"
+                class="code-area"
+                spellcheck="false"
+                placeholder="Paste ChatGPT, Claude, or Gemini output containing [EMAIL_01], [PHONE_01], [SECRET_01]..."
+              ></textarea>
+              <div class="pane-foot">
+                <span>Supports arbitrary token ordering &amp; special chars</span>
+                <span>Zero network calls</span>
+              </div>
+            </div>
+
+            <div class="pane">
+              <div class="pane-head">
+                <span class="pane-title">Restored Final Output (Local RAM)</span>
+                <span id="restored-count-badge" class="vault-stat tabular">0 tokens restored</span>
+              </div>
+              <textarea
+                id="restored-output"
+                class="code-area"
+                readonly
+                spellcheck="false"
+                placeholder="Your restored response with original client identifiers will appear here..."
+              ></textarea>
+              <div class="pane-foot">
+                <span>Callback-safe replacement (preserves $&amp; and $$)</span>
+                <span>Ready for client delivery</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <details class="vault-details">
+          <summary>
+            <span>Inspect Local RAM Token Vault (Read-Only)</span>
+            <span id="vault-summary-count" class="mono tabular">0 mappings</span>
+          </summary>
+          <div class="vault-table-wrap">
+            <table class="vault-table">
+              <thead>
+                <tr>
+                  <th>Token</th>
+                  <th>Original Value (RAM Only)</th>
+                </tr>
+              </thead>
+              <tbody id="vault-table-body">
+                <tr>
+                  <td colspan="2">No tokens stored in RAM yet.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+
+      <!-- TAB 2: STRUCTURED FILE WORKBENCH (9 FORMATS) -->
+      <div id="panel-file" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-file" hidden>
+        <div id="file-workbench" class="format-pills" aria-label="Supported Structured File Formats">
+          <span class="fmt-pill">CSV</span>
+          <span class="fmt-pill">TSV</span>
+          <span class="fmt-pill">JSON</span>
+          <span class="fmt-pill">YAML</span>
+          <span class="fmt-pill">.env</span>
+          <span class="fmt-pill">.log</span>
+          <span class="fmt-pill">.sql</span>
+          <span class="fmt-pill">DOCX</span>
+          <span class="fmt-pill">XLSX</span>
+        </div>
+
+        <div id="file-dropzone" class="dropzone" tabindex="0" role="button" aria-label="Drop a structured file here or choose from disk">
+          <p class="dropzone-title">Drop a structured file to scan locally in RAM</p>
+          <p class="dropzone-sub">Full entity count breakdown &amp; first 25 sanitized rows/paragraphs are 100% Free &mdash; nothing is ever uploaded.</p>
+          <div class="dropzone-actions">
+            <button id="btn-choose-file" class="btn btn-primary" type="button">Choose File from Disk</button>
+            <button id="btn-load-sample-file" class="btn btn-subtle" type="button">Load 35-Row Consulting NDA CSV Sample</button>
+          </div>
+          <input
+            id="file-input"
+            type="file"
+            class="sr-only"
+            accept=".csv,.tsv,.json,.yaml,.yml,.env,.log,.sql,.docx,.xlsx,.txt"
+          >
+        </div>
+
+        <div id="file-results" class="file-results" hidden>
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <div class="metric-label">File &amp; Format</div>
+              <div id="metric-file-name" class="metric-value small-mono">&mdash;</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Entities Redacted</div>
+              <div id="metric-redacted-total" class="metric-value tabular">0</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Rows / Units Scanned</div>
+              <div id="metric-row-count" class="metric-value tabular">0</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Raw Input SHA-256</div>
+              <div id="metric-sha256" class="metric-value small-mono">&mdash;</div>
+            </div>
+          </div>
+
+          <div id="file-category-strip" class="category-strip" aria-live="polite"></div>
+
+          <div class="preview-box">
+            <div class="pane-head">
+              <span id="file-preview-title" class="pane-title">Sanitized Preview (First 25 Rows / Paragraphs &mdash; Free)</span>
+              <div class="pro-actions-row">
+                <button id="btn-download-sanitized" class="btn btn-sm btn-primary" type="button" disabled>
+                  Download Full Sanitized File (Pro)
+                </button>
+                <button id="btn-download-receipt" class="btn btn-sm btn-trust" type="button" disabled>
+                  Download Compliance Audit Receipt JSON (Pro)
+                </button>
+              </div>
+            </div>
+            <pre id="file-preview-pre" class="preview-pre">Drop a file above or click "Load 35-Row Consulting NDA CSV Sample" to scan locally in RAM.</pre>
+            <div id="file-preview-banner" class="preview-banner">
+              <span id="file-preview-banner-text">Showing free 25-row/paragraph preview. Activate Pro to export full sanitized files &amp; SHA-256 Audit Receipts.</span>
+              <a href="#pro-license-panel" class="btn btn-sm btn-pro">Unlock Pro</a>
+            </div>
+          </div>
+
+          <div class="rules-grid">
+            <div class="card">
+              <h3>
+                <span>1-Click AI Output File Re-Hydration</span>
+                <span id="badge-rehydrate-lock" class="mini-lock">PRO</span>
+              </h3>
+              <p>After your AI processes or edits the sanitized file, drop the AI-returned file here to restore every token locally in RAM across all 9 formats (including valid OOXML DOCX &amp; XLSX).</p>
+              <div class="pro-actions-row">
+                <button id="btn-choose-rehydrate-file" class="btn btn-sm btn-primary" type="button" disabled>Choose AI Output File to Re-Hydrate</button>
+                <button id="btn-rehydrate-current" class="btn btn-sm btn-subtle" type="button" disabled>Test Round-Trip on Current Sanitized File</button>
+              </div>
+              <input
+                id="rehydrate-file-input"
+                type="file"
+                class="sr-only"
+                accept=".csv,.tsv,.json,.yaml,.yml,.env,.log,.sql,.docx,.xlsx,.txt"
+              >
+              <div id="rehydrate-file-status" class="license-status" hidden></div>
+            </div>
+
+            <div id="audit-receipt" class="card">
+              <h3>
+                <span>Signed Compliance Audit Receipt (Zero Raw Secrets)</span>
+                <span id="badge-receipt-lock" class="mini-lock">PRO</span>
+              </h3>
+              <p>Cryptographic SHA-256 proof of raw input and sanitized output alongside category totals &mdash; never stores raw PII.</p>
+              <pre id="receipt-preview-pre" class="receipt-pre">Scan a file to view summary counters &amp; SHA-256 prefix (full Audit Receipt JSON unlocks with Pro).</pre>
+              <div id="receipt-pro-notice" class="receipt-lock-notice">
+                <span>Full 64-char SHA-256 digests &amp; downloadable JSON receipt require AirgapPaste Pro.</span>
+                <a href="#pro-license-panel">Unlock Pro &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pro APAC & Custom Organization Dictionary Rules -->
+        <div class="rules-grid">
+          <div class="card">
+            <h3>
+              <span>APAC &amp; Custom Organization Dictionary</span>
+              <span id="badge-rules-lock" class="mini-lock">PRO</span>
+            </h3>
+            <p>Add confidential project codenames, client names (CJK or English), or symbols like <code>Acme (TW) C++</code> (one term per line).</p>
+            <div class="field-group">
+              <label id="label-apac-file" class="toggle-label is-locked" title="AirgapPaste Pro: Taiwan National ID (mod-10) &amp; 2023 MOF UBN (mod-5 + 7th-digit-7)">
+                <input id="toggle-apac-file" type="checkbox" disabled>
+                <span>Enable APAC Pack (TW National ID mod-10 &amp; TW UBN 2023 mod-5 + 7th-digit-7)</span>
+                <span id="badge-apac-file-lock" class="mini-lock">PRO</span>
+              </label>
+            </div>
+            <div class="field-group">
+              <label for="custom-org-terms">Organization Dictionary Terms (one per line)</label>
+              <textarea
+                id="custom-org-terms"
+                class="rules-textarea"
+                placeholder="Project Titan&#10;Acme &amp; Co&#10;Acme (TW) C++"
+                disabled
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>
+              <span>Custom Regex Detectors</span>
+              <span id="badge-regex-lock" class="mini-lock">PRO</span>
+            </h3>
+            <p>Optional <code>LABEL:REGEX</code> rules (one per line, e.g. <code>MATTER:MAT-\d{6}</code>). Compiled strictly locally in browser RAM.</p>
+            <div class="field-group">
+              <label for="custom-regex-rules">Custom Pattern Rules (one per line)</label>
+              <textarea
+                id="custom-regex-rules"
+                class="rules-textarea"
+                placeholder="CASE_ID:CASE-\d{6}&#10;INTERNAL_ACCT:ACCT-[A-Z0-9]{8}"
+                disabled
+              ></textarea>
+            </div>
+            <button id="btn-apply-rules" class="btn btn-sm btn-primary" type="button" disabled>Apply Custom Rules &amp; Rescan</button>
+          </div>
+        </div>
+
+        <!-- Pro Upgrade Gate + Instant Polar.sh License Activation -->
+        <section id="pro-license-panel" class="pro-gate-card" aria-label="AirgapPaste Pro Upgrade and License Activation">
+          <div>
+            <span id="pro-gate-badge" class="pro-badge">AIRGAPPASTE PRO</span>
+            <h3 id="pro-gate-heading">Unlock full structured-file exports, APAC dictionaries &amp; audit receipts</h3>
+            <ul class="pro-list">
+              <li><strong>Full Sanitized Downloads (9 Formats):</strong> Export complete CSV, TSV, JSON, YAML, <code>.env</code>, <code>.log</code>, <code>.sql</code>, OOXML <code>DOCX</code>, and <code>XLSX</code> locally with zero row limits.</li>
+              <li><strong>1-Click AI Output File Re-Hydration:</strong> Drop the AI-edited file back in to restore all original client values cleanly.</li>
+              <li><strong>APAC &amp; Custom Org Dictionary:</strong> Taiwan ID mod-10, 2023 MOF UBN mod-5 + 7th-digit-7, IBAN mod-97, unlimited CJK/English org terms &amp; custom regexes.</li>
+              <li><strong>Signed Compliance Audit Receipt JSON:</strong> Verifiable SHA-256 input/output proof for client NDA records &amp; Polar business VAT invoice.</li>
+            </ul>
+            <div class="cta-row">
+              <a
+                id="link-checkout-lifetime"
+                class="btn btn-pro"
+                href="https://buy.polar.sh/airgappaste-lifetime"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Get Pro &mdash; $19 Early-Bird Lifetime</a>
+              <a
+                id="link-checkout-monthly"
+                class="btn"
+                href="https://buy.polar.sh/airgappaste-monthly"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Monthly Plan &mdash; $9/mo</a>
+            </div>
+            <p class="price-note">Merchant of Record: Polar.sh (global VAT &amp; business invoice included). One-time activation works offline for 14 days.</p>
+          </div>
+
+          <div class="license-box">
+            <h4>Activate Polar.sh License Key</h4>
+            <p>Only sends your license key &amp; device label to <code>https://api.polar.sh</code> when you click Activate or Re-Validate. Zero prompt or file data is ever transmitted.</p>
+            <form id="license-form">
+              <div class="field-group">
+                <label for="license-key-input">Polar License Key</label>
+                <input
+                  id="license-key-input"
+                  class="text-input mono"
+                  type="text"
+                  autocomplete="off"
+                  spellcheck="false"
+                  placeholder="AIRGAP-XXXX-XXXX-XXXX"
+                >
+              </div>
+              <div class="field-group">
+                <label for="license-org-input">Polar Organization ID</label>
+                <input
+                  id="license-org-input"
+                  class="text-input mono"
+                  type="text"
+                  autocomplete="off"
+                  spellcheck="false"
+                  value="airgappaste"
+                  placeholder="Polar Organization UUID or slug"
+                >
+              </div>
+              <div class="field-group">
+                <label for="license-label-input">Device Label (optional)</label>
+                <input
+                  id="license-label-input"
+                  class="text-input"
+                  type="text"
+                  autocomplete="off"
+                  value="AirgapPaste Web Workbench"
+                >
+              </div>
+              <div class="cta-row">
+                <button id="btn-activate-license" class="btn btn-primary btn-sm" type="submit">Activate License</button>
+                <button id="btn-revalidate-license" class="btn btn-sm" type="button" hidden>Re-Validate</button>
+                <button id="btn-remove-license" class="btn btn-sm btn-danger-ghost" type="button" hidden>Remove Local Key</button>
+              </div>
+            </form>
+            <div id="license-status-box" class="license-status" role="status" aria-live="polite">
+              Current tier: <strong>Free Forever</strong> (Text Sanitizer + Full File Scan &amp; 25-Row Preview).
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- Browser Extensions & Open-Audit Core -->
+    <section id="extensions" class="section-block" aria-labelledby="extensions-heading">
+      <h2 id="extensions-heading" class="section-heading">Live In-Chat Browser Extensions &amp; Open-Audit Core</h2>
+      <p class="section-lead">Want automatic capture-phase paste &amp; file-drop interception inside ChatGPT, Claude, Gemini, Perplexity, DeepSeek, and Copilot? Install our Manifest V3 extension or inspect the source code yourself.</p>
+
+      <div class="three-col">
+        <article class="ext-card">
+          <div>
+            <h3>Microsoft Edge Add-ons</h3>
+            <p>Manifest V3 live paste &amp; fail-closed file-drop protection with RAM-only <code>storage.session</code> vault and non-destructive closed Shadow DOM unmask side-drawer.</p>
+          </div>
+          <div>
+            <a
+              class="btn btn-primary btn-sm"
+              href="https://microsoftedge.microsoft.com/addons/search/AirgapPaste"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Install on Edge Add-ons</a>
+          </div>
+        </article>
+
+        <article class="ext-card">
+          <div>
+            <h3>Firefox Add-ons (AMO)</h3>
+            <p>Manifest V3 (Firefox 140+) declaring <code>data_collection_permissions: ["none"]</code> for the core engine and opt-in <code>authenticationInfo</code> solely for Polar Pro keys.</p>
+          </div>
+          <div>
+            <a
+              class="btn btn-primary btn-sm"
+              href="https://addons.mozilla.org/firefox/addon/airgappaste/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Install on Firefox AMO</a>
+          </div>
+        </article>
+
+        <article class="ext-card">
+          <div>
+            <h3>Open-Audit Core on GitHub</h3>
+            <p>Zero runtime dependencies, zero external CDNs, pure JavaScript ZIP/OOXML and checksum detectors. Audit every line of code that touches your documents.</p>
+          </div>
+          <div>
+            <a
+              class="btn btn-sm"
+              href="https://github.com/LHJNAT/airgappaste"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Inspect Source on GitHub</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="verify-box">
+        <h3>60-Second Airplane-Mode Verification Protocol</h3>
+        <ol class="verify-steps">
+          <li>Keep this page open (the local Service Worker caches all 6 static workbench files for instant offline reloads).</li>
+          <li>Turn off Wi-Fi or enable Airplane Mode, then reload this page to confirm it boots cleanly offline.</li>
+          <li>Open DevTools &rarr; <strong>Network</strong> tab and clear the log.</li>
+          <li>Paste confidential text or drop any CSV, JSON, DOCX, or XLSX file &mdash; verify <strong>0 network requests</strong> and <strong>0 bytes transmitted</strong>.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>AirgapPaste &mdash; Local RAM PII &amp; Structured File Sanitizer. Zero telemetry, zero cloud storage.</span>
+      <div class="footer-links">
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="https://github.com/LHJNAT/airgappaste" target="_blank" rel="noopener noreferrer">GitHub Open-Audit Core</a>
+        <a id="footer-checkout-lifetime" href="https://buy.polar.sh/airgappaste-lifetime" target="_blank" rel="noopener noreferrer">Polar.sh Pro ($19 Lifetime)</a>
+        <a id="footer-checkout-monthly" href="https://buy.polar.sh/airgappaste-monthly" target="_blank" rel="noopener noreferrer">Monthly ($9/mo)</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

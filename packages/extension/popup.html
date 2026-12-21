@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AirgapPaste — Local AI Privacy Shield</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body class="popup-body">
+  <main class="popup-shell">
+    <header class="ag-header">
+      <div class="ag-brand">
+        <div class="ag-logo" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L4 5v6c0 5.5 3.4 10.6 8 12 4.6-1.4 8-6.5 8-12V5l-8-3z"></path>
+            <path d="M9 12l2 2 4-4"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="ag-title">AirgapPaste</h1>
+          <p class="ag-subtitle">Local RAM PII &amp; Secret Shield</p>
+        </div>
+      </div>
+      <div class="ag-header-right">
+        <span id="tier-badge" class="badge">Free</span>
+        <label class="switch" title="Enable or pause paste/drop shielding">
+          <input type="checkbox" id="toggle-enabled" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+    </header>
+
+    <!-- Firefox MV3 / Host Permission Guard -->
+    <section id="permission-banner" class="card card-warn hidden" aria-live="polite">
+      <div class="card-head">
+        <h2 class="card-title">AI Site Access Required</h2>
+        <span class="badge badge-amber">Action Needed</span>
+      </div>
+      <p class="muted" id="permission-message">
+        Grant access to supported AI chat domains (ChatGPT, Claude, Gemini, Perplexity, DeepSeek, Copilot) so AirgapPaste can intercept pastes locally.
+      </p>
+      <button type="button" id="btn-grant-permissions" class="btn btn-amber btn-full">
+        Grant AI Site Access
+      </button>
+    </section>
+
+    <section id="permission-ok-bar" class="card hidden">
+      <div class="card-head">
+        <span class="badge badge-emerald"><span class="dot-live"></span> AI Chat Sites Protected</span>
+        <span id="version-label" class="muted">v1.0.0</span>
+      </div>
+    </section>
+
+    <!-- Session Vault Counters (RAM-Only storage.session) -->
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title">Session RAM Vault</h2>
+        <button type="button" id="btn-clear-vault" class="btn btn-danger btn-sm">Clear Vault</button>
+      </div>
+      <div class="metrics-grid">
+        <div class="metric-box">
+          <span id="stat-redacted" class="metric-val">0</span>
+          <span class="metric-label">Redacted This Session</span>
+        </div>
+        <div class="metric-box">
+          <span id="stat-unique" class="metric-val">0</span>
+          <span class="metric-label">Unique Vault Tokens</span>
+        </div>
+      </div>
+      <div id="category-chips" class="chips-row">
+        <span class="muted">No secrets intercepted yet in this session.</span>
+      </div>
+      <button type="button" id="btn-open-workbench" class="btn btn-primary btn-full">
+        Open Offline File Workbench (CSV · JSON · DOCX · XLSX)
+      </button>
+    </section>
+
+    <!-- APAC & Custom Organization Dictionary (Pro Gated) -->
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title">Detection Rules</h2>
+        <span class="badge badge-emerald">0 Bytes Outbound</span>
+      </div>
+      <label class="toggle-row">
+        <span class="toggle-text">
+          <span class="toggle-title toggle-title-row">
+            <span>APAC Compliance Pack</span>
+            <span id="apac-pro-badge" class="badge badge-amber">PRO</span>
+          </span>
+          <span class="toggle-desc">Taiwan ID (身分證字號) &amp; UBN (統一編號 2023 mod-5)</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="toggle-apac" disabled>
+          <span class="slider"></span>
+        </span>
+      </label>
+      <div class="field">
+        <label for="custom-terms-input" class="toggle-title-row">
+          <span>Custom Organization Dictionary (comma or newline separated)</span>
+          <span id="dict-pro-badge" class="badge badge-amber">PRO</span>
+        </label>
+        <textarea id="custom-terms-input" class="textarea" placeholder="Project Titan&#10;Acme (TW) C++&#10;台積測試專案" disabled></textarea>
+      </div>
+      <div class="btn-row">
+        <button type="button" id="btn-save-dict" class="btn btn-sm" disabled>Save Dictionary (Pro)</button>
+        <span id="dict-status" class="status-msg warn">Pro feature — activate a Polar Pro license below to unlock APAC &amp; Custom Org Dictionary.</span>
+      </div>
+    </section>
+
+    <!-- Opt-in Polar Pro License -->
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title">Pro License (Polar.sh)</h2>
+        <span id="license-status-badge" class="badge">Free Tier</span>
+      </div>
+      <div class="field">
+        <label for="license-key-input">Polar License Key (optional — checked only on click)</label>
+        <input type="text" id="license-key-input" class="input" placeholder="AIRGAP-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false">
+      </div>
+      <details class="compact-details">
+        <summary>Advanced Polar Organization ID</summary>
+        <div class="field">
+          <label for="license-org-input">Organization ID</label>
+          <input type="text" id="license-org-input" class="input" value="airgappaste" autocomplete="off" spellcheck="false">
+        </div>
+      </details>
+      <div class="btn-row">
+        <button type="button" id="btn-activate-license" class="btn btn-primary btn-sm">Activate Pro</button>
+        <button type="button" id="btn-recheck-license" class="btn btn-sm">Re-verify</button>
+        <button type="button" id="btn-remove-license" class="btn btn-danger btn-sm hidden">Remove</button>
+      </div>
+      <div id="license-message" class="status-msg"></div>
+      <div class="btn-row">
+        <a id="link-upgrade-lifetime" class="btn btn-primary btn-sm" href="https://buy.polar.sh/airgappaste-pro" target="_blank" rel="noopener noreferrer">
+          Upgrade Pro — $19 Lifetime
+        </a>
+        <a id="link-upgrade-monthly" class="btn btn-sm" href="https://buy.polar.sh/airgappaste-monthly" target="_blank" rel="noopener noreferrer">
+          Monthly — $9/mo
+        </a>
+      </div>
+    </section>
+
+    <footer class="ag-footer">
+      <span>100% Local RAM Vault · Zero Telemetry</span>
+      <a href="https://airgappaste.pages.dev/privacy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+    </footer>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AirgapPaste — Offline File Workbench</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body class="workbench-body">
+  <main class="wb-shell">
+    <header class="ag-header">
+      <div class="ag-brand">
+        <div class="ag-logo" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L4 5v6c0 5.5 3.4 10.6 8 12 4.6-1.4 8-6.5 8-12V5l-8-3z"></path>
+            <path d="M9 12l2 2 4-4"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="ag-title">AirgapPaste Offline File Workbench</h1>
+          <p class="ag-subtitle">Local RAM Sanitization, Re-Hydration &amp; SHA-256 Audit Receipts</p>
+        </div>
+      </div>
+      <div class="ag-header-right">
+        <span class="badge badge-emerald"><span class="dot-live"></span> 100% Offline · 0 Network Bytes</span>
+        <span id="wb-tier-badge" class="badge">Free</span>
+        <button type="button" id="wb-clear-vault" class="btn btn-danger btn-sm">Clear Session Vault</button>
+      </div>
+    </header>
+
+    <!-- Settings & Dictionary Bar (Pro Gated) -->
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title toggle-title-row">
+          <span>Session Rules &amp; Custom Organization Dictionary</span>
+          <span id="wb-rules-pro-badge" class="badge badge-amber">PRO</span>
+        </h2>
+        <span id="wb-vault-summary" class="badge badge-emerald">0 secrets in RAM vault</span>
+      </div>
+      <div class="wb-grid">
+        <label class="toggle-row">
+          <span class="toggle-text">
+            <span class="toggle-title toggle-title-row">
+              <span>APAC Compliance Pack</span>
+              <span id="wb-apac-pro-badge" class="badge badge-amber">PRO</span>
+            </span>
+            <span class="toggle-desc">Taiwan 身分證字號 (mod-10) &amp; 統一編號 (2023 mod-5 + 7th-digit-7)</span>
+          </span>
+          <span class="switch">
+            <input type="checkbox" id="wb-toggle-apac" disabled>
+            <span class="slider"></span>
+          </span>
+        </label>
+        <div class="field">
+          <label for="wb-custom-terms" class="toggle-title-row">
+            <span>Custom Org / Project Terms (comma or newline separated)</span>
+            <span id="wb-dict-pro-badge" class="badge badge-amber">PRO</span>
+          </label>
+          <div class="btn-row">
+            <input type="text" id="wb-custom-terms" class="input" placeholder="Project Titan, Acme &amp; Co, 台積測試專案" disabled>
+            <button type="button" id="wb-apply-rules" class="btn btn-sm" disabled>Apply Rules (Pro)</button>
+          </div>
+          <span id="wb-rules-status" class="status-msg warn">Pro feature — activate a Polar Pro license below to unlock APAC ID/UBN &amp; Custom Org Dictionary.</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wb-grid">
+      <!-- Panel A: Offline File Sanitizer -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">1. Sanitize Structured File Locally</h2>
+          <span class="muted">CSV · TSV · JSON · YAML · .env · .log · .sql · DOCX · XLSX</span>
+        </div>
+
+        <div id="wb-dropzone" class="dropzone" tabindex="0" role="button" aria-label="Drop a file here or click to select">
+          <div class="dropzone-title">Drop File Here or Click to Browse</div>
+          <div class="dropzone-sub">Scan all 9 formats &amp; inspect first 25 sanitized rows/paragraphs 100% Free in local RAM.</div>
+          <input type="file" id="wb-file-input" class="hidden" accept=".csv,.tsv,.json,.yaml,.yml,.env,.log,.sql,.docx,.xlsx,.txt">
+        </div>
+
+        <div class="btn-row">
+          <button type="button" id="wb-load-sample" class="btn btn-sm">Load 30-Row Sample Payroll CSV</button>
+          <span id="wb-file-status" class="status-msg"></span>
+        </div>
+
+        <div id="wb-file-results" class="hidden">
+          <div class="metrics-grid">
+            <div class="metric-box">
+              <span id="wb-file-redacted" class="metric-val">0</span>
+              <span class="metric-label">Secrets Redacted</span>
+            </div>
+            <div class="metric-box">
+              <span id="wb-file-format" class="metric-val">—</span>
+              <span class="metric-label">Detected Format</span>
+            </div>
+          </div>
+
+          <div id="wb-file-chips" class="chips-row"></div>
+
+          <div class="receipt-meta">
+            <div class="receipt-kv" id="wb-hash-raw" title="Input SHA-256">Input SHA-256: —</div>
+            <div class="receipt-kv" id="wb-hash-san" title="Sanitized SHA-256">Output SHA-256: —</div>
+          </div>
+
+          <div id="wb-preview-label" class="muted">Sanitized Preview (First 25 Rows/Paragraphs — Free)</div>
+          <pre id="wb-file-preview" class="preview-box"></pre>
+
+          <div id="wb-preview-pro-banner" class="pro-banner">
+            <span id="wb-preview-pro-text">Free preview shows first 25 rows/paragraphs. Activate Pro to download the full sanitized file &amp; Compliance Audit Receipt JSON.</span>
+            <div class="btn-row">
+              <button type="button" id="wb-jump-pro" class="btn btn-sm">Activate Pro Key</button>
+              <a id="wb-banner-upgrade-link" class="btn btn-primary btn-sm" href="https://buy.polar.sh/airgappaste-pro" target="_blank" rel="noopener noreferrer">Upgrade — $19 Lifetime</a>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" id="wb-download-sanitized" class="btn btn-primary btn-sm" disabled>Download Sanitized File (Pro)</button>
+            <button type="button" id="wb-copy-sanitized" class="btn btn-sm">Copy Free Preview</button>
+            <button type="button" id="wb-download-receipt" class="btn btn-sm" disabled>Download Audit Receipt (.json) (Pro)</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Panel B: Plain-Text Sanitizer & AI Output Re-Hydrator -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">2. Text Sanitizer &amp; Local Re-Hydrator</h2>
+          <span class="muted">Free plain-text round-trip · Pro file restore</span>
+        </div>
+
+        <div class="field">
+          <label for="wb-text-input">Paste Raw Text (to Sanitize) or AI Output (to Re-Hydrate)</label>
+          <textarea id="wb-text-input" class="textarea" rows="6" placeholder="Paste sensitive notes, logs, or an AI response containing [EMAIL_01], [SECRET_01]..."></textarea>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" id="wb-btn-sanitize-text" class="btn btn-primary btn-sm">Sanitize Text</button>
+          <button type="button" id="wb-btn-rehydrate-text" class="btn btn-sm">Re-Hydrate AI Reply</button>
+          <button type="button" id="wb-btn-copy-text-out" class="btn btn-sm">Copy Output</button>
+          <span id="wb-text-status" class="status-msg"></span>
+        </div>
+
+        <pre id="wb-text-output" class="preview-box">Output will appear here.</pre>
+
+        <div class="card-head">
+          <h3 class="card-title toggle-title-row">
+            <span>Re-Hydrate AI Output File</span>
+            <span id="wb-rehydrate-pro-badge" class="badge badge-amber">PRO</span>
+          </h3>
+          <span class="muted">Restore tokens inside CSV/JSON/DOCX/XLSX</span>
+        </div>
+        <div class="btn-row">
+          <button type="button" id="wb-btn-rehydrate-file" class="btn btn-sm" disabled>Select Sanitized File to Restore (Pro)</button>
+          <input type="file" id="wb-rehydrate-file-input" class="hidden" accept=".csv,.tsv,.json,.yaml,.yml,.env,.log,.sql,.docx,.xlsx,.txt">
+          <button type="button" id="wb-btn-download-restored" class="btn btn-primary btn-sm hidden" disabled>Download Restored File</button>
+          <span id="wb-rehydrate-file-status" class="status-msg warn">Pro feature — activate Pro below to re-hydrate full AI output files.</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- Panel C: Active RAM Session Vault Inspector -->
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title">3. Active Session Token Vault (RAM Only)</h2>
+        <button type="button" id="wb-toggle-reveal" class="btn btn-sm">Reveal Original Values</button>
+      </div>
+      <div id="wb-vault-empty" class="muted">No tokens stored in this browser session yet.</div>
+      <table id="wb-vault-table" class="vault-table hidden">
+        <thead>
+          <tr>
+            <th>Token</th>
+            <th>Original Value (Local RAM Only)</th>
+          </tr>
+        </thead>
+        <tbody id="wb-vault-tbody"></tbody>
+      </table>
+    </section>
+
+    <!-- Panel D: Inline Polar.sh Pro Activation & Upgrade -->
+    <section id="wb-pro-panel" class="card">
+      <div class="card-head">
+        <h2 class="card-title">4. AirgapPaste Pro License (Polar.sh)</h2>
+        <span id="wb-license-status-badge" class="badge">Free Tier</span>
+      </div>
+      <p class="muted">
+        Unlock full sanitized file downloads (all 9 formats), 1-click AI output file re-hydration, APAC Taiwan ID/UBN &amp; Custom Org Dictionary, Closed Shadow DOM Unmask Side-Drawer, and SHA-256 Compliance Audit Receipts. Opt-in verification calls <code>api.polar.sh</code> only when you click Activate or Re-verify.
+      </p>
+      <div class="wb-grid">
+        <div class="field">
+          <label for="wb-license-key">Polar License Key</label>
+          <input type="text" id="wb-license-key" class="input" placeholder="AIRGAP-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="field">
+          <label for="wb-license-org">Polar Organization ID</label>
+          <input type="text" id="wb-license-org" class="input" value="airgappaste" autocomplete="off" spellcheck="false">
+        </div>
+      </div>
+      <div class="btn-row">
+        <button type="button" id="wb-btn-activate-license" class="btn btn-primary btn-sm">Activate Pro</button>
+        <button type="button" id="wb-btn-recheck-license" class="btn btn-sm">Re-verify</button>
+        <button type="button" id="wb-btn-remove-license" class="btn btn-danger btn-sm hidden">Remove License</button>
+        <a id="wb-link-upgrade-lifetime" class="btn btn-primary btn-sm" href="https://buy.polar.sh/airgappaste-pro" target="_blank" rel="noopener noreferrer">Upgrade Pro — $19 Lifetime</a>
+        <a id="wb-link-upgrade-monthly" class="btn btn-sm" href="https://buy.polar.sh/airgappaste-monthly" target="_blank" rel="noopener noreferrer">Monthly — $9/mo</a>
+      </div>
+      <div id="wb-license-message" class="status-msg"></div>
+    </section>
+
+    <footer class="ag-footer">
+      <span>AirgapPaste Extension Workbench · Zero Telemetry · RAM Session Storage Cleared on Browser Exit</span>
+      <div class="btn-row">
+        <a href="https://buy.polar.sh/airgappaste-pro" target="_blank" rel="noopener noreferrer">Upgrade to Pro</a>
+        <a href="https://airgappaste.pages.dev/privacy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+      </div>
+    </footer>
+  </main>
+
+  <script src="workbench.js"></script>
+</body>
+</html>
